@@ -1,0 +1,9 @@
+[project]
+name = "run-walk-calculator"
+version = "0.1.0"
+description = "A simple walk/run calculator"
+requires-python = ">=3.9"
+dependencies = ["streamlit>=1.30"]
+
+[project.scripts]
+app = "run_walk_calculator:main"
