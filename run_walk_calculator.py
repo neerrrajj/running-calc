@@ -2,92 +2,112 @@ import streamlit as st
 
 
 def main():
-    st.title("🏃 Walk/Run Calculator")
+    st.set_page_config(page_title="Walk/Run Calculator", layout="centered")
+    
+    # Custom CSS to keep sub-columns side by side on mobile
+    st.markdown("""
+    <style>
+    @media (max-width: 768px) {
+        /* Target nested columns (subcolumns) to stay side by side */
+        div[data-testid="stColumn"] div[data-testid="stColumn"] {
+            flex: 1 !important;
+            min-width: auto !important;
+            width: auto !important;
+        }
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    
+    st.title("Walk/Run Calculator")
     st.markdown("Calculate total distance and time for your interval workout")
 
-    col1, col2 = st.columns(2)
+    # Walk Segment
+    st.subheader("Walk Segment")
+    walk_mode = st.radio(
+        "Walk input:",
+        ["Time", "Distance"],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="walk_mode"
+    )
+    walk_by_distance = walk_mode == "Distance"
 
-    with col1:
-        st.subheader("Walk Segment")
-
-        walk_mode = st.radio(
-            "Walk input:",
-            ["Time", "Distance"],
-            horizontal=True,
-            label_visibility="collapsed",
-            key="walk_mode"
-        )
-        walk_by_distance = walk_mode == "Distance"
-
+    w_col1, w_col2 = st.columns(2)
+    with w_col1:
         if walk_by_distance:
-            st.write("Walk distance")
-            w_d_col1, w_d_col2 = st.columns(2)
-            with w_d_col1:
+            st.write("Distance")
+            w_d_subcol1, w_d_subcol2 = st.columns(2)
+            with w_d_subcol1:
                 st.caption("km")
                 walk_dist_km = st.number_input("km", min_value=0, value=0, step=1, key="walk_dist_km", label_visibility="collapsed")
-            with w_d_col2:
+            with w_d_subcol2:
                 st.caption("m")
                 walk_dist_m = st.number_input("m", min_value=0, max_value=999, value=500, step=100, key="walk_dist_m", label_visibility="collapsed")
             walk_distance = walk_dist_km + walk_dist_m / 1000
         else:
-            st.write("Walk time")
-            w_t_col1, w_t_col2 = st.columns(2)
-            with w_t_col1:
+            st.write("Time")
+            w_t_subcol1, w_t_subcol2 = st.columns(2)
+            with w_t_subcol1:
                 st.caption("min")
                 walk_time_min = st.number_input("min", min_value=0, value=5, step=1, key="walk_time_min", label_visibility="collapsed")
-            with w_t_col2:
+            with w_t_subcol2:
                 st.caption("sec")
                 walk_time_sec = st.number_input("sec", min_value=0, max_value=59, value=0, step=5, key="walk_time_sec", label_visibility="collapsed")
             walk_time = walk_time_min + walk_time_sec / 60
 
-        st.write("Walk pace (min/km)")
-        w_p_col1, w_p_col2 = st.columns(2)
-        with w_p_col1:
+    with w_col2:
+        st.write("Pace (min/km)")
+        w_p_subcol1, w_p_subcol2 = st.columns(2)
+        with w_p_subcol1:
             st.caption("min")
             walk_pace_min = st.number_input("min", min_value=0, value=10, step=1, key="walk_pace_min", label_visibility="collapsed")
-        with w_p_col2:
+        with w_p_subcol2:
             st.caption("sec")
             walk_pace_sec = st.number_input("sec", min_value=0, max_value=59, value=0, step=5, key="walk_pace_sec", label_visibility="collapsed")
 
-    with col2:
-        st.subheader("Run Segment")
+    st.divider()
 
-        run_mode = st.radio(
-            "Run input:",
-            ["Time", "Distance"],
-            horizontal=True,
-            label_visibility="collapsed",
-            key="run_mode"
-        )
-        run_by_distance = run_mode == "Distance"
+    # Run Segment
+    st.subheader("Run Segment")
+    run_mode = st.radio(
+        "Run input:",
+        ["Time", "Distance"],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="run_mode"
+    )
+    run_by_distance = run_mode == "Distance"
 
+    r_col1, r_col2 = st.columns(2)
+    with r_col1:
         if run_by_distance:
-            st.write("Run distance")
-            r_d_col1, r_d_col2 = st.columns(2)
-            with r_d_col1:
+            st.write("Distance")
+            r_d_subcol1, r_d_subcol2 = st.columns(2)
+            with r_d_subcol1:
                 st.caption("km")
                 run_dist_km = st.number_input("km", min_value=0, value=1, step=1, key="run_dist_km", label_visibility="collapsed")
-            with r_d_col2:
+            with r_d_subcol2:
                 st.caption("m")
                 run_dist_m = st.number_input("m", min_value=0, max_value=999, value=0, step=100, key="run_dist_m", label_visibility="collapsed")
             run_distance = run_dist_km + run_dist_m / 1000
         else:
-            st.write("Run time")
-            r_t_col1, r_t_col2 = st.columns(2)
-            with r_t_col1:
+            st.write("Time")
+            r_t_subcol1, r_t_subcol2 = st.columns(2)
+            with r_t_subcol1:
                 st.caption("min")
                 run_time_min = st.number_input("min", min_value=0, value=5, step=1, key="run_time_min", label_visibility="collapsed")
-            with r_t_col2:
+            with r_t_subcol2:
                 st.caption("sec")
                 run_time_sec = st.number_input("sec", min_value=0, max_value=59, value=0, step=5, key="run_time_sec", label_visibility="collapsed")
             run_time = run_time_min + run_time_sec / 60
 
-        st.write("Run pace (min/km)")
-        r_p_col1, r_p_col2 = st.columns(2)
-        with r_p_col1:
+    with r_col2:
+        st.write("Pace (min/km)")
+        r_p_subcol1, r_p_subcol2 = st.columns(2)
+        with r_p_subcol1:
             st.caption("min")
             run_pace_min = st.number_input("min", min_value=0, value=6, step=1, key="run_pace_min", label_visibility="collapsed")
-        with r_p_col2:
+        with r_p_subcol2:
             st.caption("sec")
             run_pace_sec = st.number_input("sec", min_value=0, max_value=59, value=0, step=5, key="run_pace_sec", label_visibility="collapsed")
 
@@ -152,7 +172,7 @@ def main():
                 return f"{t_whole} min"
 
     # Results
-    st.subheader("📊 Results")
+    st.subheader("Results")
 
     res_col1, res_col2 = st.columns(2)
     with res_col1:
